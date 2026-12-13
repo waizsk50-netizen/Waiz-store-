@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAIZ STORE | Online Shopping in Pakistan</title>
+<meta name="description" content="WAIZ STORE - Mobiles, electronics, fashion, bags, beauty and home products at best prices in Pakistan. Order via WhatsApp with cash on delivery.">
+<style>
+:root{--blue:#0b5fff;--dark:#0a1a3a;--black:#0b0f1a;--bg:#f3f6fc;--card:#fff;--txt:#1b2437;--mut:#6b7690;--red:#e63946;--green:#25d366;--r:14px;--sh:0 6px 22px rgba(10,26,58,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+section{padding:56px 0}
+.title{text-align:center;margin-bottom:30px}
+.title h2{font-size:clamp(1.5rem,3vw,2.1rem);color:var(--dark)}
+.title h2 span{color:var(--blue)}
+.title p{color:var(--mut)}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;transition:.25s}
+.btn:hover{background:#0847c4;transform:translateY(-2px);box-shadow:0 8px 18px rgba(11,95,255,.35)}
+.btn.out{background:transparent;border:2px solid #fff}
+.btn.out:hover{background:#fff;color:var(--blue)}
+.btn.blk{background:var(--black)}
+.btn.wa{background:var(--green)}
+.topbar{background:var(--black);color:#cfd8ee;font-size:.82rem;text-align:center;padding:7px 10px}
+header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.35rem;color:var(--dark);letter-spacing:.5px;cursor:pointer}
+.logo i{background:linear-gradient(135deg,var(--blue),#00c6ff);color:#fff;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:1.25rem}
+.logo b{color:var(--blue)}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:8px 11px;border-radius:8px;font-weight:600;font-size:.92rem;color:var(--txt)}
+nav a:hover,nav a.on{background:#e8f0ff;color:var(--blue)}
+.ibtn{background:#eef3ff;color:var(--dark);width:42px;height:42px;border-radius:50%;font-size:1.15rem;position:relative}
+.ibtn:hover{background:var(--blue);color:#fff}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:.7rem;min-width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+#menuBtn{display:none}
+.hero{background:linear-gradient(120deg,var(--black),var(--dark) 45%,var(--blue));color:#fff;padding:70px 0;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero small{background:rgba(255,255,255,.15);padding:5px 14px;border-radius:30px;font-weight:600}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:16px 0}
+.hero h1 span{color:#5ec8ff}
+.hero p{color:#d3def5;max-width:520px;margin-bottom:24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px;animation:float 5s ease-in-out infinite}
+.hero-art img{border-radius:18px;aspect-ratio:1;object-fit:cover;border:3px solid rgba(255,255,255,.25);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hero-art img:nth-child(2){transform:translateY(24px)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative;z-index:2}
+.perk{background:#fff;border-radius:var(--r);padding:18px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
+.perk span{font-size:1.8rem}
+.perk b{display:block;color:var(--dark)}
+.perk small{color:var(--mut)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat{background:#fff;border-radius:var(--r);padding:20px 10px;text-align:center;box-shadow:var(--sh);cursor:pointer;transition:.25s;font-weight:600}
+.cat:hover{background:var(--blue);color:#fff;transform:translateY(-5px)}
+.cat span{display:block;font-size:2.2rem;margin-bottom:6px}
+.cat small{display:block;font-weight:400;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:.3s;animation:up .5s both}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,95,255,.18)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.card .im{aspect-ratio:1;background:#e9eefb;overflow:hidden;cursor:pointer}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .im img{transform:scale(1.07)}
+.sale{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px}
+.hot{position:absolute;top:10px;right:10px;background:var(--black);color:#fff;font-size:.7rem;padding:3px 9px;border-radius:20px}
+.info{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.info small{color:var(--blue);font-weight:600;font-size:.75rem;text-transform:uppercase}
+.info h3{font-size:.98rem;color:var(--dark);cursor:pointer;line-height:1.3}
+.info p{color:var(--mut);font-size:.82rem;flex:1}
+.stars{color:#f5a623;font-size:.82rem}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:1.1rem;color:var(--blue)}
+.price s{color:#97a0b5;font-size:.85rem}
+.add{background:var(--dark);color:#fff;padding:10px;border-radius:10px;font-weight:600;margin-top:6px;transition:.2s}
+.add:hover{background:var(--blue)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tools input,.tools select{padding:12px 16px;border:2px solid #dbe4f7;border-radius:50px;font:inherit;background:#fff;outline:0}
+.tools input{flex:1;min-width:220px}
+.tools input:focus,.tools select:focus{border-color:var(--blue)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:14px}
+.pill{background:#fff;border:2px solid #dbe4f7;padding:7px 16px;border-radius:50px;white-space:nowrap;font-weight:600;font-size:.86rem;color:var(--txt)}
+.pill.on,.pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty{text-align:center;padding:40px;color:var(--mut);grid-column:1/-1}
+.offer{background:linear-gradient(110deg,var(--blue),#00a8ff);color:#fff;border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.offer h3{font-size:1.7rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.about img{border-radius:22px;box-shadow:var(--sh)}
+.about ul{list-style:none;margin-top:14px}
+.about li{padding:5px 0}
+.about li:before{content:"✔ ";color:var(--blue);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stats div{background:#fff;padding:14px;border-radius:12px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font-size:1.4rem;color:var(--blue)}
+.dark{background:var(--black);color:#fff}
+.dark .title h2{color:#fff}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rev{background:#141b30;padding:22px;border-radius:var(--r);border:1px solid #243052}
+.rev p{color:#c7d2ee;margin:8px 0 12px;font-size:.93rem}
+.faq{max-width:820px;margin:auto}
+.q{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:var(--sh);overflow:hidden}
+.q button{width:100%;text-align:left;background:none;padding:16px 18px;font-weight:700;color:var(--dark);display:flex;justify-content:space-between}
+.q div{max-height:0;overflow:hidden;transition:.3s;padding:0 18px;color:var(--mut)}
+.q.open div{max-height:200px;padding:0 18px 16px}
+.q.open button{color:var(--blue)}
+.q.open button span{transform:rotate(45deg)}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.pol{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);display:none;max-width:900px;margin:auto}
+.pol.on{display:block;animation:up .4s}
+.pol h3{color:var(--dark);margin-bottom:10px}
+.pol li{margin:6px 0 6px 20px;color:#44506b}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:26px}
+.box{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.box p{margin:10px 0}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+.f input,.f textarea{width:100%;padding:12px 14px;border:2px solid #dbe4f7;border-radius:10px;font:inherit;outline:0}
+.f input:focus,.f textarea:focus{border-color:var(--blue)}
+.f.err input,.f.err textarea{border-color:var(--red)}
+.f em{display:none;color:var(--red);font-size:.78rem;font-style:normal}
+.f.err em{display:block}
+footer{background:var(--black);color:#aab6d3;padding:46px 0 0}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;margin-bottom:12px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:#5ec8ff}
+.copy{border-top:1px solid #1d2744;margin-top:30px;padding:16px;text-align:center;font-size:.85rem}
+.ov{position:fixed;inset:0;background:rgba(5,10,25,.65);z-index:90;display:none;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:26px;position:relative;animation:up .3s}
+.x{position:absolute;top:12px;right:14px;background:#eef3ff;width:36px;height:36px;border-radius:50%;font-size:1.1rem;z-index:2}
+.x:hover{background:var(--red);color:#fff}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pd img{border-radius:16px;width:100%;aspect-ratio:1;object-fit:cover}
+.pd h2{color:var(--dark);margin:6px 0}
+.drawer{position:fixed;top:0;right:-440px;width:420px;max-width:100%;height:100%;background:#fff;z-index:95;transition:.35s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.drawer.on{right:0}
+.dh{padding:18px;background:var(--dark);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.dh button{background:none;color:#fff;font-size:1.4rem}
+.items{flex:1;overflow:auto;padding:14px}
+.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #e6ecf8}
+.ci img{width:70px;height:70px;border-radius:10px;object-fit:cover}
+.ci h4{font-size:.9rem;color:var(--dark)}
+.ci .l{flex:1}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:50%;background:#eef3ff;font-weight:700}
+.qty button:hover{background:var(--blue);color:#fff}
+.rm{background:none;color:var(--red);font-size:1.1rem;align-self:flex-start}
+.df{padding:16px;border-top:1px solid #e6ecf8;background:#f8faff}
+.row{display:flex;justify-content:space-between;margin:4px 0}
+.row.t{font-size:1.2rem;font-weight:800;color:var(--blue);margin:8px 0 12px}
+.shade{position:fixed;inset:0;background:rgba(5,10,25,.5);z-index:94;display:none}
+.shade.on{display:block}
+.co{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.sum{background:#f3f6fc;border-radius:14px;padding:16px;font-size:.9rem;align-self:start}
+.sum .row{font-size:.86rem}
+.wafab{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.9rem;z-index:80;box-shadow:0 8px 22px rgba(37,211,102,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 22px rgba(37,211,102,0)}}
+#toasts{position:fixed;top:80px;right:16px;z-index:120;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:var(--sh);border-left:5px solid var(--blue);animation:up .3s;max-width:300px}
+.toast.ok{border-color:var(--green)}.toast.bad{border-color:var(--red)}
+.up{position:fixed;bottom:20px;left:20px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-size:1.2rem;z-index:80;display:none}
+@media(max-width:900px){
+#menuBtn{display:block}
+nav{position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 18px;box-shadow:0 12px 20px rgba(0,0,0,.1);display:none;margin:0}
+nav.on{display:flex}
+.nav{justify-content:space-between}.nav .sp{display:none}
+.hero .wrap,.about,.contact,.co,.pd{grid-template-columns:1fr}
+.hero-art{display:none}
+.perks{grid-template-columns:1fr 1fr}
+.fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.info p{display:none}.perks{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.hero{padding:44px 0}.logo{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="topbar">🚚 Free delivery on orders above Rs. 5,000 &nbsp;|&nbsp; Cash on Delivery all over Pakistan &nbsp;|&nbsp; WhatsApp: 0329 2044043</div>
+<header><div class="wrap nav">
+<a class="logo" href="#home"><i>W</i><span>WAIZ <b>STORE</b></span></a>
+<nav id="nav">
+<a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#best">Best Sellers</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#policies">Policies</a><a href="#contact">Contact</a>
+</nav>
+<button class="ibtn" id="searchBtn" title="Search">🔍</button>
+<button class="ibtn" id="cartBtn" title="Cart">🛒<span class="badge" id="count">0</span></button>
+<button class="ibtn" id="menuBtn" title="Menu">☰</button>
+</div></header>
+
+<section class="hero" id="home"><div class="wrap">
+<div><small>🔥 Mega Sale Live — Up to 40% OFF</small>
+<h1>Shop Smart with <span>WAIZ STORE</span></h1>
+<p>Pakistan's trusted online store for mobiles, gadgets, fashion, bags, beauty and home essentials. Genuine products, best prices and fast delivery to your doorstep.</p>
+<div class="cta"><a href="#shop" class="btn">Shop Now</a><a href="#offers" class="btn out">View Offers</a></div></div>
+<div class="hero-art" id="heroArt"></div>
+</div></section>
+
+<div class="wrap"><div class="perks">
+<div class="perk"><span>🚚</span><div><b>Fast Delivery</b><small>2-5 working days</small></div></div>
+<div class="perk"><span>💵</span><div><b>Cash on Delivery</b><small>Pay when you receive</small></div></div>
+<div class="perk"><span>🔄</span><div><b>7 Days Return</b><small>Easy replacement</small></div></div>
+<div class="perk"><span>💬</span><div><b>WhatsApp Support</b><small>Quick response</small></div></div>
+</div></div>
+
+<section id="categories"><div class="wrap">
+<div class="title"><h2>Shop by <span>Category</span></h2><p>Find exactly what you need</p></div>
+<div class="cats" id="catGrid"></div>
+</div></section>
+
+<section id="shop" style="padding-top:20px"><div class="wrap">
+<div class="title"><h2>Our <span>Products</span></h2><p id="resCount"></p></div>
+<div class="tools">
+<input id="search" type="search" placeholder="🔍 Search products, e.g. iPhone, watch, shoes...">
+<select id="sort"><option value="def">Sort: Featured</option><option value="lh">Price: Low to High</option><option value="hl">Price: High to Low</option><option value="disc">Biggest Discount</option><option value="az">Name: A-Z</option></select>
+</div>
+<div class="pills" id="pills"></div>
+<div class="grid" id="products"></div>
+<div style="text-align:center;margin-top:26px"><button class="btn" id="more">Load More Products</button></div>
+</div></section>
+
+<section id="best" style="background:#fff"><div class="wrap">
+<div class="title"><h2>Best <span>Sellers</span></h2><p>Most loved by our customers</p></div>
+<div class="grid" id="bestGrid"></div>
+</div></section>
+
+<section id="offers"><div class="wrap">
+<div class="offer"><div><h3>⚡ Special Offers — Up to 40% OFF</h3><p>Limited time deals on top products. Grab them before stock ends!</p></div><button class="btn blk" id="offerBtn">Shop All Deals</button></div>
+<div class="grid" id="offerGrid"></div>
+</div></section>
+
+<section id="about" style="background:#fff"><div class="wrap about">
+<img src="https://loremflickr.com/700/500/shopping,store?lock=900" alt="WAIZ STORE team" onerror="this.src=fb('🏬')">
+<div><h2 style="color:var(--dark);font-size:2rem">About <span style="color:var(--blue)">WAIZ STORE</span></h2>
+<p style="margin-top:10px;color:var(--mut)">WAIZ STORE is a growing Pakistani online shopping business built on trust. We bring original and quality products from mobiles and electronics to fashion, bags, beauty and home items — at honest prices, with delivery across Pakistan and easy ordering through WhatsApp.</p>
+<ul><li>100% quality-checked products</li><li>Cash on Delivery nationwide</li><li>Easy 7-day return and replacement</li><li>Friendly customer support on WhatsApp</li></ul>
+<div class="stats"><div><b>10,000+</b>Happy Customers</div><div><b>100+</b>Products</div><div><b>4.8★</b>Average Rating</div></div></div>
+</div></section>
+
+<section id="reviews" class="dark"><div class="wrap">
+<div class="title"><h2>Customer <span>Reviews</span></h2><p style="color:#9fb0d6">What our buyers say about us</p></div>
+<div class="revs">
+<div class="rev"><div class="stars">★★★★★</div><p>Ordered a smartwatch via WhatsApp and received it in 3 days. Original quality and great price. Highly recommended!</p><b>Ahmed Raza — Lahore</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>Very smooth ordering process. The lawn suit fabric is excellent and exactly as shown in the pictures.</p><b>Sana Fatima — Karachi</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>Bought earbuds and a phone cover. Packing was neat and delivery was quick. Will shop again.</p><b>Usman Ali — Islamabad</b></div>
+<div class="rev"><div class="stars">★★★★☆</div><p>Good products and helpful support team. They replaced my size within two days without any hassle.</p><b>Hira Khan — Faisalabad</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>Best prices I found online. The air fryer works perfectly. Cash on delivery gave me full confidence.</p><b>Bilal Hussain — Multan</b></div>
+<div class="rev"><div class="stars">★★★★★</div><p>Beautiful skincare range and genuine products. WAIZ STORE is now my favourite online shop.</p><b>Ayesha Malik — Peshawar</b></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="title"><h2>Frequently Asked <span>Questions</span></h2></div>
+<div class="faq" id="faqBox"></div>
+</div></section>
+
+<section id="policies" style="background:#fff"><div class="wrap">
+<div class="title"><h2>Store <span>Policies</span></h2><p>Transparent and customer friendly</p></div>
+<div class="tabs">
+<button class="pill on" data-p="pDel">Delivery Information</button><button class="pill" data-p="pRet">Return & Refund</button><button class="pill" data-p="pPri">Privacy Policy</button>
+</div>
+<div class="pol on" id="pDel"><h3>🚚 Delivery Information</h3><ul>
+<li>We deliver to all cities and towns across Pakistan.</li><li>Delivery time: 2-3 working days for major cities, 4-6 working days for other areas.</li><li>Delivery charges: Rs. 250 per order. <b>Free delivery</b> on orders above Rs. 5,000.</li><li>Payment method: Cash on Delivery (COD). Please keep the exact amount ready.</li><li>Our team confirms every order on WhatsApp / phone before dispatch.</li></ul></div>
+<div class="pol" id="pRet"><h3>🔄 Return and Refund Policy</h3><ul>
+<li>You may request return or replacement within 7 days of receiving your order.</li><li>Product must be unused, in original packaging with all accessories.</li><li>Damaged, defective or wrong items are replaced free of cost. Please share unboxing photos/video on WhatsApp.</li><li>Refunds are processed within 5-7 working days via bank transfer or JazzCash/Easypaisa.</li><li>Beauty products, innerwear and used items are not eligible for return.</li></ul></div>
+<div class="pol" id="pPri"><h3>🔒 Privacy Policy</h3><ul>
+<li>We collect only your name, phone number and delivery address to process your order.</li><li>Your information is never sold or shared with third parties, except couriers for delivery.</li><li>Cart data is stored only in your own browser (localStorage) and can be cleared anytime.</li><li>Orders are sent through WhatsApp; please do not share card or banking passwords with anyone.</li><li>For any privacy request, contact us on WhatsApp: 0329 2044043.</li></ul></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="title"><h2>Contact <span>Us</span></h2><p>We're here to help you 7 days a week</p></div>
+<div class="contact">
+<div class="box"><h3>📍 Get In Touch</h3>
+<p>📞 <b>Phone / WhatsApp:</b><br>0329 2044043</p><p>🕘 <b>Working Hours:</b><br>Mon - Sun: 10:00 AM - 10:00 PM</p><p>🌍 <b>Service Area:</b><br>All over Pakistan</p><p>✉️ <b>Support:</b><br>Message us on WhatsApp for fastest reply</p>
+<a class="btn wa" style="margin-top:10px" href="https://wa.me/923292044043?text=Assalam%20o%20Alaikum%20WAIZ%20STORE" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
+<div class="box"><h3>Send us a message</h3><br>
+<form id="cForm" novalidate>
+<div class="f"><label>Your Name</label><input id="cn" placeholder="Full name"><em>Please enter your name (min 3 letters)</em></div>
+<div class="f"><label>Phone Number</label><input id="cp" placeholder="03XX XXXXXXX"><em>Enter a valid Pakistani number, e.g. 03001234567</em></div>
+<div class="f"><label>Address / City</label><input id="ca" placeholder="House #, street, area, city"><em>Please enter your address (min 8 characters)</em></div>
+<div class="f"><label>Message</label><textarea id="cm" rows="4" placeholder="How can we help you?"></textarea><em>Please write your message (min 5 characters)</em></div>
+<button class="btn" type="submit">Send via WhatsApp</button></form></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="logo" href="#home" style="color:#fff"><i>W</i><span>WAIZ <b style="color:#5ec8ff">STORE</b></span></a><p style="margin-top:12px">Your trusted online shop in Pakistan. Quality products, honest prices, fast delivery.</p></div>
+<div><h4>Quick Links</h4><a href="#home">Home</a><a href="#shop">Shop</a><a href="#best">Best Sellers</a><a href="#offers">Special Offers</a><a href="#about">About Us</a></div>
+<div><h4>Help</h4><a href="#faq">FAQ</a><a href="#contact">Contact Us</a><a href="#policies" data-open="pDel">Delivery Information</a><a href="#policies" data-open="pRet">Return & Refund</a><a href="#policies" data-open="pPri">Privacy Policy</a></div>
+<div><h4>Contact</h4><a href="https://wa.me/923292044043" target="_blank" rel="noopener">💬 0329 2044043</a><a href="#contact">📍 Pakistan</a><p>Mon-Sun 10AM-10PM</p><p>💳 Cash on Delivery</p></div>
+</div>
+<div class="copy">© <span id="yr"></span> WAIZ STORE. All rights reserved. Prices in Pakistani Rupees (PKR).</div>
+</div></footer>
+
+<a class="wafab" href="https://wa.me/923292044043?text=Assalam%20o%20Alaikum%20WAIZ%20STORE%2C%20I%20need%20help%20with%20shopping." target="_blank" rel="noopener" title="Chat on WhatsApp">💬</a>
+<button class="up" id="up" title="Back to top">↑</button>
+<div id="toasts"></div>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer">
+<div class="dh"><h3>🛒 Your Cart</h3><button id="closeCart">✕</button></div>
+<div class="items" id="items"></div>
+<div class="df" id="cartFoot">
+<div class="row"><span>Subtotal</span><b id="sub">Rs. 0</b></div>
+<div class="row"><span>Delivery</span><b id="del">Rs. 0</b></div>
+<div class="row t"><span>Total</span><span id="tot">Rs. 0</span></div>
+<button class="btn" style="width:100%" id="checkoutBtn">Proceed to Checkout</button>
+<button class="btn blk" style="width:100%;margin-top:8px" id="clearBtn">Clear Cart</button>
+</div></aside>
+
+<div class="ov" id="pdOv"><div class="modal"><button class="x" data-close>✕</button><div class="pd" id="pdBody"></div></div></div>
+
+<div class="ov" id="coOv"><div class="modal"><button class="x" data-close>✕</button>
+<h2 style="color:var(--dark);margin-bottom:14px">Checkout</h2>
+<div class="co">
+<form id="coForm" novalidate>
+<div class="f"><label>Full Name *</label><input id="on" placeholder="Your full name" autocomplete="name"><em>Please enter your full name (min 3 letters)</em></div>
+<div class="f"><label>Phone Number *</label><input id="op" placeholder="03XX XXXXXXX" inputmode="tel" autocomplete="tel"><em>Enter a valid Pakistani mobile number, e.g. 03001234567</em></div>
+<div class="f"><label>Complete Delivery Address *</label><textarea id="oa" rows="3" placeholder="House #, street, area, city, province"></textarea><em>Please enter complete address (min 10 characters)</em></div>
+<div class="f"><label>Order Notes (optional)</label><input id="ono" placeholder="Any special instructions"></div>
+<button class="btn wa" style="width:100%" type="submit">✅ Place Order on WhatsApp</button>
+</form>
+<div class="sum"><h4 style="margin-bottom:8px">Order Summary</h4><div id="sumList"></div><hr style="margin:8px 0;border:0;border-top:1px dashed #b9c5e3"><div class="row"><span>Subtotal</span><span id="s1"></span></div><div class="row"><span>Delivery</span><span id="s2"></span></div><div class="row t" style="margin-bottom:0"><span>Total</span><span id="s3"></span></div><small>💵 Payment: Cash on Delivery</small></div>
+</div></div></div>
+
+<div class="ov" id="okOv"><div class="modal" style="max-width:420px;text-align:center"><button class="x" data-close>✕</button>
+<div style="font-size:3.5rem">🎉</div><h2 style="color:var(--dark)">Order Ready!</h2>
+<p style="margin:10px 0 16px;color:var(--mut)">WhatsApp has been opened with your order details. Just press <b>Send</b> to confirm. If it did not open, use the button below.</p>
+<a class="btn wa" id="reWa" target="_blank" rel="noopener">Open WhatsApp Again</a></div></div>
+
+<script>
+const WA="923292044043",FREE=5000,SHIP=250;
+const EMO={"Mobile Phones":"📱","Headphones":"🎧","Earbuds":"🎵","Smart Watches":"⌚","Shoes":"👟","Men's Clothing":"👔","Women's Clothing":"👗","Bags":"👜","Accessories":"🕶️","Electronics":"🔌","Home Products":"🏠","Beauty Products":"💄"};
+const DESC={"Mobile Phones":"Original PTA approved smartphone with a sharp display, powerful performance and all-day battery.","Headphones":"Premium sound quality with deep bass, comfortable cushions and long-lasting battery life.","Earbuds":"True wireless earbuds with clear calls, crisp sound, touch controls and a compact charging case.","Smart Watches":"Stylish smartwatch with heart-rate, sleep and fitness tracking plus call and message alerts.","Shoes":"Comfortable and durable footwear with a cushioned sole and stylish modern design.","Men's Clothing":"Quality fabric, perfect stitching and a comfortable fit for daily and occasion wear.","Women's Clothing":"Elegant design in soft, premium fabric, finished with beautiful detailing.","Bags":"Spacious, sturdy and fashionable with strong zips, padded straps and smart compartments.","Accessories":"Trendy accessory made with quality material to complete your everyday style.","Electronics":"Reliable, energy-efficient gadget with easy setup and trusted performance for home or office.","Home Products":"Practical and well-made home essential designed to make everyday life easier.","Beauty Products":"Dermatologically tested beauty product with gentle formula for a fresh, glowing look."};
+/* name, original price (PKR), discount %, image keyword */
+const RAW={
+"Mobile Phones":[["Samsung Galaxy A15 128GB",52999,8,"smartphone"],["Infinix Note 40 256GB",46999,10,"android,phone"],["Tecno Spark 20 Pro",36999,12,"mobile,phone"],["Xiaomi Redmi 13C 128GB",32999,9,"redmi,phone"],["Vivo Y28 8GB/128GB",49999,10,"vivo,phone"],["Oppo A58 128GB",44999,7,"oppo,phone"],["Realme C67 256GB",54999,11,"realme,phone"],["iPhone 13 128GB (PTA)",189999,6,"iphone"],["Samsung Galaxy S23 FE",159999,8,"samsung,galaxy"]],
+"Headphones":[["Sony WH-CH520 Wireless",16999,15,"headphones"],["JBL Tune 510BT",14999,12,"jbl,headphones"],["Anker Soundcore Q30",21999,20,"over-ear,headphones"],["Lenovo HD116 Bluetooth",3999,25,"bluetooth,headphones"],["Gaming Headset RGB 7.1",5499,30,"gaming,headset"],["P47 Wireless Headphones",2499,20,"wireless,headphone"],["Boat Rockerz 450",4999,22,"boat,headphones"],["Marshall Style Bass Headset",3499,18,"studio,headphones"],["Wired Studio Headphones",2999,15,"studio,headphone"]],
+"Earbuds":[["Airpods Pro 2 Master Copy",5999,25,"airpods"],["Samsung Galaxy Buds FE",14999,10,"galaxy,buds"],["Realme Buds T300",8999,15,"wireless,earbuds"],["Oraimo FreePods 4",7499,18,"oraimo,earbuds"],["QCY T13 ANC Earbuds",6499,20,"earbuds,case"],["Xiaomi Redmi Buds 5",7999,12,"redmi,earbuds"],["Haylou GT1 Pro",4499,22,"tws,earbuds"],["M10 TWS Power Bank Earbuds",1999,30,"earphones"],["Lenovo LP40 Earbuds",2799,25,"bluetooth,earbuds"]],
+"Smart Watches":[["Apple Watch Ultra Copy",6999,30,"smartwatch"],["Samsung Galaxy Watch 6",54999,10,"galaxy,watch"],["Xiaomi Redmi Watch 4",15999,12,"xiaomi,watch"],["Haylou Solar Plus",8999,20,"fitness,watch"],["T800 Ultra Smart Watch",3499,35,"smart,watch"],["Amazfit Bip 5",17999,15,"amazfit,watch"],["Kids GPS Smart Watch",4999,20,"kids,watch"],["Ladies Bracelet Smart Watch",3999,25,"women,smartwatch"],["Fitness Band M8 Pro",1999,30,"fitness,band"]],
+"Shoes":[["Nike Air Max Running Shoes",8999,20,"nike,sneakers"],["Adidas Casual Sneakers",7999,18,"adidas,sneakers"],["Men's Leather Formal Shoes",6499,15,"formal,shoes"],["Peshawari Chappal Handmade",3299,10,"sandals,leather"],["Sports Jogging Shoes",4299,25,"running,shoes"],["Women's Block Heels",3999,22,"high,heels"],["Women's Flat Pumps",2799,20,"flats,shoes"],["Kids School Shoes",2499,15,"kids,shoes"],["Men's Slides Comfort",1499,25,"slippers,sandals"]],
+"Men's Clothing":[["Cotton Polo T-Shirt",1799,20,"polo,shirt"],["Slim Fit Denim Jeans",3299,18,"jeans,men"],["Men's Shalwar Kameez Wash & Wear",4499,15,"shalwar,kameez"],["Formal Dress Shirt",2599,22,"dress,shirt"],["Winter Hoodie Fleece",3499,25,"hoodie"],["Men's Waistcoat",4999,15,"waistcoat,suit"],["Cargo Trousers",2999,20,"cargo,pants"],["Graphic Round Neck T-Shirt",1299,30,"tshirt,men"],["Leather Jacket Biker",8999,22,"leather,jacket"]],
+"Women's Clothing":[["Embroidered Lawn 3-Piece Suit",5499,20,"lawn,dress"],["Chiffon Party Wear Dress",8999,18,"party,dress,women"],["Printed Cotton Kurti",1999,25,"kurti"],["Abaya Black Classic",4299,15,"abaya"],["Silk Dupatta Embroidered",2299,20,"dupatta,scarf"],["Women's Denim Jacket",3799,22,"denim,jacket,women"],["Palazzo Trousers Set",2499,18,"palazzo"],["Winter Woolen Shawl",3299,25,"shawl"],["Bridal Maxi Gown",14999,12,"gown,dress"]],
+"Bags":[["Premium Laptop Backpack",3999,25,"backpack"],["Women's Leather Handbag",4999,28,"handbag"],["Travel Duffel Bag",3499,20,"duffel,bag"],["Crossbody Sling Bag",1999,22,"crossbody,bag"],["School Bag Kids Cartoon",2299,18,"school,bag"],["Waterproof Hiking Bag 40L",5499,20,"hiking,backpack"],["Clutch Wallet Ladies",1499,25,"clutch,purse"],["Men's Leather Wallet",1299,30,"wallet,leather"],["Trolley Luggage Suitcase 24\"",12999,20,"suitcase"]],
+"Accessories":[["Polarized Sunglasses UV400",1999,30,"sunglasses"],["Men's Analog Wrist Watch",3499,25,"wrist,watch"],["Leather Belt Genuine",1299,20,"leather,belt"],["Ladies Jewelry Necklace Set",2999,25,"necklace,jewelry"],["Silicone Phone Case",799,30,"phone,case"],["20W Fast Charger & Cable",1499,20,"charger,usb"],["20000mAh Power Bank",4499,18,"power,bank"],["Winter Gloves & Cap Set",1599,22,"winter,hat"],["Premium Perfume 100ml",3999,20,"perfume,bottle"]],
+"Electronics":[["Portable Bluetooth Speaker",3999,25,"bluetooth,speaker"],["LED Ring Light 10 inch + Tripod",2999,22,"ring,light"],["Wireless Mouse Silent Click",1299,20,"wireless,mouse"],["RGB Mechanical Keyboard",5999,25,"mechanical,keyboard"],["1080p Webcam with Mic",3499,18,"webcam"],["64GB USB 3.0 Flash Drive",1499,15,"usb,flash,drive"],["Smart LED TV Box Android",7999,20,"tv,box"],["Hair Trimmer Rechargeable",2499,22,"trimmer"],["Wi-Fi Router Dual Band",5999,15,"wifi,router"]],
+"Home Products":[["Electric Kettle 1.8L Steel",3499,20,"electric,kettle"],["Air Fryer 4L Digital",12999,22,"air,fryer"],["Non-Stick Cookware 7-Piece Set",8999,25,"cookware,pan"],["Cotton Bedsheet King Size",3299,20,"bedsheet,bed"],["LED Smart Table Lamp",1999,18,"table,lamp"],["Wall Clock Modern Design",1799,25,"wall,clock"],["Memory Foam Pillow",2299,20,"pillow"],["Vacuum Water Bottle 1L",1599,18,"water,bottle"],["Electric Hand Blender",3999,20,"hand,blender"]],
+"Beauty Products":[["Vitamin C Face Serum 30ml",1999,25,"face,serum"],["Matte Lipstick Set of 6",1799,30,"lipstick"],["Charcoal Face Wash",699,20,"face,wash"],["Argan Hair Oil 100ml",1199,22,"hair,oil"],["Professional Makeup Brush Set",2499,28,"makeup,brushes"],["Sunblock SPF 50 Cream",1499,18,"sunscreen"],["Hair Straightener Ceramic",3499,25,"hair,straightener"],["Beard Grooming Kit",2799,20,"beard,kit"],["Moisturizing Night Cream",1699,15,"face,cream"]]
+};
+const rev=n=>"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);
+const PRODUCTS=[];let id=1;
+Object.keys(RAW).forEach(c=>RAW[c].forEach(p=>{const price=Math.round(p[1]*(1-p[2]/100)/10)*10;
+PRODUCTS.push({id:id,cat:c,name:p[0],orig:p[1],disc:p[2],price,kw:p[3],stars:4+(id%2),sold:(id*37)%400+80,desc:p[0]+" — "+DESC[c],img:"https://loremflickr.com/400/400/"+p[3].replace(/ /g,"")+"?lock="+id});id++;}));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rs=n=>"Rs. "+Math.round(n).toLocaleString("en-PK");
+const fb=e=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0b5fff'/><stop offset='1' stop-color='#0a1a3a'/></linearGradient></defs><rect width='400' height='400' fill='url(#g)'/><text x='200' y='235' font-size='140' text-anchor='middle'>${e}</text></svg>`);
+const imgTag=(p,cls="")=>`<img ${cls} src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=fb('${EMO[p.cat]}')">`;
+function toast(m,t="ok"){const d=document.createElement("div");d.className="toast "+t;d.textContent=m;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),2800);}
+/* ---------- cart ---------- */
+let cart={};try{cart=JSON.parse(localStorage.getItem("waizCart")||"{}")}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("waizCart",JSON.stringify(cart))}catch(e){}};
+const byId=i=>PRODUCTS.find(p=>p.id==i);
+function totals(){let s=0;Object.entries(cart).forEach(([i,q])=>{const p=byId(i);if(p)s+=p.price*q});const d=s===0||s>=FREE?0:SHIP;return{s,d,t:s+d}}
+function addCart(i,q=1){cart[i]=(cart[i]||0)+q;save();renderCart();toast("Added to cart: "+byId(i).name);}
+function setQty(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0){delete cart[i];toast("Item removed from cart","bad")}save();renderCart();}
+function removeItem(i){delete cart[i];save();renderCart();toast("Item removed from cart","bad");}
+function renderCart(){
+const ids=Object.keys(cart).filter(i=>byId(i));
+$("#count").textContent=ids.reduce((a,i)=>a+cart[i],0);
+const box=$("#items");
+if(!ids.length){box.innerHTML=`<div class="empty" style="padding:60px 10px"><div style="font-size:3.5rem">🛒</div><h3>Your cart is empty</h3><p>Looks like you haven't added anything yet.</p><br><button class="btn" onclick="closeCart();location.hash='#shop'">Start Shopping</button></div>`;$("#cartFoot").style.display="none";}
+else{$("#cartFoot").style.display="block";
+box.innerHTML=ids.map(i=>{const p=byId(i);return `<div class="ci">${imgTag(p)}<div class="l"><h4>${p.name}</h4><div class="price"><b>${rs(p.price)}</b></div><div class="qty"><button onclick="setQty(${i},-1)">−</button><b>${cart[i]}</b><button onclick="setQty(${i},1)">+</button><span style="margin-left:6px;color:var(--mut);font-size:.85rem">= ${rs(p.price*cart[i])}</span></div></div><button class="rm" onclick="removeItem(${i})" title="Remove">🗑</button></div>`}).join("");}
+const t=totals();$("#sub").textContent=rs(t.s);$("#del").textContent=t.d?rs(t.d):"FREE";$("#tot").textContent=rs(t.t);
+}
+const openCart=()=>{$("#drawer").classList.add("on");$("#shade").classList.add("on")};
+const closeCart=()=>{$("#drawer").classList.remove("on");$("#shade").classList.remove("on")};
+/* ---------- product cards ---------- */
+function card(p,i=0){return `<div class="card" style="animation-delay:${(i%12)*40}ms"><div class="im" onclick="showProduct(${p.id})">${imgTag(p)}</div><span class="sale">-${p.disc}%</span>${p.sold>350?'<span class="hot">🔥 Hot</span>':''}
+<div class="info"><small>${p.cat}</small><h3 onclick="showProduct(${p.id})">${p.name}</h3><div class="stars">${rev(p.stars)} <span style="color:var(--mut)">(${p.sold})</span></div><p>${p.desc.split("— ")[1]}</p><div class="price"><b>${rs(p.price)}</b><s>${rs(p.orig)}</s></div><button class="add" onclick="addCart(${p.id})">🛒 Add to Cart</button></div></div>`}
+function showProduct(i){const p=byId(i);
+$("#pdBody").innerHTML=`<div>${imgTag(p)}</div><div><small style="color:var(--blue);font-weight:700">${p.cat.toUpperCase()}</small><h2>${p.name}</h2><div class="stars">${rev(p.stars)} ${p.sold} sold</div>
+<div class="price" style="margin:10px 0"><b style="font-size:1.6rem">${rs(p.price)}</b><s>${rs(p.orig)}</s><span class="sale" style="position:static">Save ${rs(p.orig-p.price)}</span></div>
+<p style="color:var(--mut)">${p.desc}</p><ul style="margin:12px 0 12px 18px;color:#44506b"><li>100% quality checked</li><li>Cash on Delivery available</li><li>7 days return & replacement</li></ul>
+<div class="qty" style="margin-bottom:14px"><button onclick="pq(-1)">−</button><b id="pqv">1</b><button onclick="pq(1)">+</button></div><br>
+<button class="btn" onclick="addCart(${p.id},+$('#pqv').textContent);closeModals()">🛒 Add to Cart</button> <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Assalam o Alaikum, I want to ask about: "+p.name+" ("+rs(p.price)+")")}">💬 Ask on WhatsApp</a></div>`;
+$("#pdOv").classList.add("on");}
+function pq(d){const e=$("#pqv");e.textContent=Math.max(1,+e.textContent+d)}
+function closeModals(){$$(".ov").forEach(o=>o.classList.remove("on"))}
+/* ---------- shop ---------- */
+let state={cat:"All",q:"",sort:"def",shown:20,deals:false};
+function filtered(){let l=PRODUCTS.filter(p=>(state.cat==="All"||p.cat===state.cat)&&(!state.deals||p.disc>=22)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(state.q.toLowerCase()));
+if(state.sort==="lh")l.sort((a,b)=>a.price-b.price);if(state.sort==="hl")l.sort((a,b)=>b.price-a.price);if(state.sort==="disc")l.sort((a,b)=>b.disc-a.disc);if(state.sort==="az")l.sort((a,b)=>a.name.localeCompare(b.name));return l}
+function renderShop(){const l=filtered();$("#resCount").textContent=l.length+" products found"+(state.cat!=="All"?" in "+state.cat:"");
+$("#products").innerHTML=l.length?l.slice(0,state.shown).map(card).join(""):`<div class="empty"><div style="font-size:3rem">😕</div><h3>No products found</h3><p>Try a different search or category.</p></div>`;
+$("#more").style.display=l.length>state.shown?"inline-block":"none";
+$$("#pills .pill").forEach(b=>b.classList.toggle("on",b.dataset.c===state.cat));}
+function setCat(c,go){state.cat=c;state.shown=20;state.deals=false;renderShop();if(go)location.hash="#shop";}
+$("#pills").innerHTML=["All",...Object.keys(RAW)].map(c=>`<button class="pill" data-c="${c}">${EMO[c]||"🛍️"} ${c}</button>`).join("");
+$("#pills").onclick=e=>{if(e.target.dataset.c)setCat(e.target.dataset.c)};
+$("#catGrid").innerHTML=Object.keys(RAW).map(c=>`<div class="cat" onclick="setCat('${c}',true)"><span>${EMO[c]}</span>${c}<small>${RAW[c].length} items</small></div>`).join("");
+$("#search").oninput=e=>{state.q=e.target.value.trim();state.shown=20;renderShop();};
+$("#searchBtn").onclick=()=>{location.hash="#shop";setTimeout(()=>$("#search").focus(),500)};
+$("#sort").onchange=e=>{state.sort=e.target.value;renderShop()};
+$("#more").onclick=()=>{state.shown+=20;renderShop()};
+$("#offerBtn").onclick=()=>{state.deals=true;state.cat="All";state.shown=40;renderShop();location.hash="#shop";toast("Showing biggest deals (22%+ OFF)")};
+$("#bestGrid").innerHTML=[...PRODUCTS].sort((a,b)=>b.sold-a.sold).slice(0,8).map(card).join("");
+$("#offerGrid").innerHTML=[...PRODUCTS].sort((a,b)=>b.disc-a.disc).slice(0,8).map(card).join("");
+$("#heroArt").innerHTML=[8,20,38,69].map(i=>imgTag(byId(i))).join("");
+/* ---------- FAQ / policies / nav ---------- */
+const FAQ=[["How can I place an order?","Add products to your cart, click Checkout, fill in your name, phone and address, and press Place Order. Your order opens in WhatsApp — just press Send."],["Do you offer Cash on Delivery?","Yes! COD is available all over Pakistan. You pay when the parcel reaches you."],["How long does delivery take?","Usually 2-3 working days for major cities and 4-6 working days for other areas."],["What are the delivery charges?","Rs. 250 per order. Orders above Rs. 5,000 get free delivery."],["Are the products original?","We sell quality-checked products. Items marked as copy/master copy are clearly labelled in the name."],["Can I return or exchange a product?","Yes, within 7 days if the item is unused and in original packing. See our Return & Refund Policy."],["How can I track my order?","Our team shares courier tracking details on WhatsApp after dispatch."]];
+$("#faqBox").innerHTML=FAQ.map(f=>`<div class="q"><button>${f[0]}<span style="transition:.3s;font-size:1.3rem">+</span></button><div>${f[1]}</div></div>`).join("");
+$("#faqBox").onclick=e=>{const q=e.target.closest(".q");if(q&&e.target.closest("button"))q.classList.toggle("open")};
+function pol(id){$$(".pol").forEach(x=>x.classList.toggle("on",x.id===id));$$(".tabs .pill").forEach(b=>b.classList.toggle("on",b.dataset.p===id))}
+$(".tabs").onclick=e=>{if(e.target.dataset.p)pol(e.target.dataset.p)};
+$$("[data-open]").forEach(a=>a.onclick=()=>pol(a.dataset.open));
+$("#menuBtn").onclick=()=>$("#nav").classList.toggle("on");
+$("#nav").onclick=e=>{if(e.target.tagName==="A")$("#nav").classList.remove("on")};
+const secs=$$("section[id]");
+addEventListener("scroll",()=>{$("#up").style.display=scrollY>500?"block":"none";let cur="home";secs.forEach(s=>{if(scrollY+120>=s.offsetTop)cur=s.id});$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))});
+$("#up").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+$("#yr").textContent=new Date().getFullYear();
+/* ---------- cart UI & checkout ---------- */
+$("#cartBtn").onclick=openCart;$("#closeCart").onclick=closeCart;$("#shade").onclick=closeCart;
+$("#clearBtn").onclick=()=>{if(confirm("Remove all items from your cart?")){cart={};save();renderCart();toast("Cart cleared","bad")}};
+$$("[data-close]").forEach(b=>b.onclick=closeModals);
+$$(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeModals()}));
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeModals();closeCart()}});
+$("#checkoutBtn").onclick=()=>{if(!Object.keys(cart).length)return toast("Your cart is empty!","bad");
+const t=totals();$("#sumList").innerHTML=Object.keys(cart).map(i=>{const p=byId(i);return `<div class="row"><span>${cart[i]} × ${p.name}</span><span>${rs(p.price*cart[i])}</span></div>`}).join("");
+$("#s1").textContent=rs(t.s);$("#s2").textContent=t.d?rs(t.d):"FREE";$("#s3").textContent=rs(t.t);
+closeCart();$("#coOv").classList.add("on");};
+function cleanPhone(v){return v.replace(/[\s\-()]/g,"")}
+function validPhone(v){return /^(03\d{9}|\+?923\d{9})$/.test(cleanPhone(v))}
+function check(inp,ok){inp.parentElement.classList.toggle("err",!ok);return ok}
+$("#coForm").onsubmit=e=>{e.preventDefault();
+if(!Object.keys(cart).length)return toast("Your cart is empty!","bad");
+const n=$("#on"),p=$("#op"),a=$("#oa");
+const ok=[check(n,n.value.trim().length>=3),check(p,validPhone(p.value)),check(a,a.value.trim().length>=10)].every(Boolean);
+if(!ok)return toast("Please fix the highlighted fields","bad");
+const t=totals(),L=[];
+L.push("🛍️ *NEW ORDER — WAIZ STORE*","━━━━━━━━━━━━━━━━━━","","👤 *Customer Details*","Name: "+n.value.trim(),"Phone: "+cleanPhone(p.value),"Address: "+a.value.trim(),"","📦 *Order Items*");
+Object.keys(cart).forEach((i,k)=>{const q=byId(i);L.push((k+1)+". "+q.name,"    Qty: "+cart[i]+" × "+rs(q.price)+" = "+rs(q.price*cart[i]))});
+L.push("","━━━━━━━━━━━━━━━━━━","Subtotal: "+rs(t.s),"Delivery: "+(t.d?rs(t.d):"FREE"),"💰 *TOTAL BILL: "+rs(t.t)+"*","💵 Payment: Cash on Delivery");
+if($("#ono").value.trim())L.push("","📝 Notes: "+$("#ono").value.trim());
+L.push("","Date: "+new Date().toLocaleString("en-PK"),"Thank you for shopping with WAIZ STORE! 🙏");
+const url="https://wa.me/"+WA+"?text="+encodeURIComponent(L.join("\n"));
+cart={};save();renderCart();closeModals();e.target.reset();
+$("#reWa").href=url;$("#okOv").classList.add("on");toast("Order prepared successfully!");
+window.open(url,"_blank");};
+$$("#coForm input,#coForm textarea").forEach(i=>i.addEventListener("input",()=>i.parentElement.classList.remove("err")));
+$("#cForm").onsubmit=e=>{e.preventDefault();const n=$("#cn"),p=$("#cp"),ad=$("#ca"),m=$("#cm");
+if(![check(n,n.value.trim().length>=3),check(p,validPhone(p.value)),check(ad,ad.value.trim().length>=8),check(m,m.value.trim().length>=5)].every(Boolean))return toast("Please fix the highlighted fields","bad");
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("📩 *Message from website — WAIZ STORE*\nName: "+n.value.trim()+"\nPhone: "+cleanPhone(p.value)+"\nAddress: "+ad.value.trim()+"\nMessage: "+m.value.trim()),"_blank");
+e.target.reset();toast("Message ready — press Send in WhatsApp");};
+renderShop();renderCart();
+</script>
+</body>
+</html>
